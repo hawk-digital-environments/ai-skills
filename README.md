@@ -15,6 +15,8 @@ You can install the skills by running:
 - [humanizer](skills/humanizer/SKILL.md) — Remove signs of AI-generated writing from English text. Detects and fixes patterns such as inflated symbolism, em dash overuse, AI vocabulary words, and filler phrases.
 - [humanizer-de](skills/humanizer-de/SKILL.md) — Same as `humanizer`, but tuned for German text.
 - [skill-builder](skills/skill-builder/README.md) — Helps create or update a `SKILL.md` file based on an input document.
+- [create-idea](skills/create-idea/SKILL.md) — Turn a rough outline, brainstorm, or unstructured brief into a formulated idea document (dated naming, human prose plus agent-facing `agent-notes` blocks). First step of the idea pipeline.
+- [create-plan-from-idea](skills/create-plan-from-idea/SKILL.md) — Turn an idea or design document into a detailed, self-contained implementation plan written in ASD-STE100 Simplified Technical English. Second step of the idea pipeline.
 
 ### Frontend
 
