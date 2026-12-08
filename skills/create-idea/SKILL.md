@@ -27,7 +27,8 @@ Before writing, read [`reference/idea-example.md`](reference/idea-example.md). I
     - The sibling: which existing idea document is the closest pattern, and where does this one deviate? Where does the new document live?
     - Deployment reality: has any of this shipped? One late answer here can delete a whole migration strategy — ask early.
     - The audience: who reads the document — the implementing party, reviewers, future-you?
-    - Constraints stated upfront are constraints, not questions. Separate constraint from open point before asking anything. Never relitigate a stated constraint.
+    - Constraints stated upfront are constraints, not questions. Separate constraint from open question before asking anything. Never relitigate a stated constraint.
+    - Ask these one at a time, in the question shape below.
 3. **Research before writing.** Never formulate over unfamiliar territory from the brief alone.
     - Verify technical claims against actual source before they enter the document. Facts must have been seen, not assumed.
     - Where the environment offers a local documentation and source registry (for example the `doc-lib` MCP tools), search it first for source code and documentation details. Fall back to the public internet only when it holds nothing relevant.
@@ -37,21 +38,32 @@ Before writing, read [`reference/idea-example.md`](reference/idea-example.md). I
 4. **Write the full draft first.** Do not interview into a void.
     - Complete draft in one shot, recommendations embedded, numbered open questions at the end. Answers against a real artifact are sharper than answers to abstract questions — the draft doubles as the question script.
     - Treat the user's sketch as intent, not schema. Their names and tables are hypotheses: verify against source, adapt where reality disagrees, show the mapping so their intent stays visible.
-5. **Run the interview rounds.** Mechanics below. The interview is not ceremony — it pre-pays every judgment call the plan will need.
-6. **Close.** Status line honest. Remaining open questions listed with recommendations. Sources complete. Report the delta: what changed, what did not, and the handoff — running `create-plan-from-idea` is the user's call, never yours.
-7. **Run the self-check.**
+5. **Run the interview.** Mechanics below: overview of all open questions, then one question at a time. The interview is not ceremony — it pre-pays every judgment call the plan will need.
+6. **Run the finalization round.** With every question settled, present the full state of the idea — decisions, non-goals, sections, sources, anything left open — and decide together with the user whether it is done and ready. Where a review agent exists, the honest review follows here (see External review); valid findings become new open questions and the interview resumes for them.
+7. **Close.** Status line honest. Remaining open questions listed with recommendations. Sources complete. Report the delta: what changed, what did not, and the handoff — running `create-plan-from-idea` is the user's call, never yours.
+8. **Run the self-check.**
 
 ## Interview mechanics
 
+**Clarify, never guess.** When something is not clear — the user rambles, a concept does not come across, two readings are possible — ask for clarification. Do not figure out the user's reasoning, do not silently pick an interpretation. Where candidate readings exist, the question is the fork: "Did you mean A, or B?". A guessed meaning poisons every step built on it; a clarification costs one round.
+
 **Ask only what you cannot read.** Business intent, UX plans, permission models, future features live in the user's head. Anything the code or artifacts can answer, the code answers. Questions are for decisions that are the user's, not yours.
 
-**Number every question.** Users answer in shorthand ("1 fine, 3 no, rest as proposed"). Make that possible.
+**One question at a time.** Never a batch, never a form. Open the interview with a short overview of all open questions — one line each, title only, no answers expected yet. Then work the questions in order. One question is fully settled — decision persisted, document swept, confirmation given — before the next goes out.
 
-**Recommendation-first.** Every question: context → options with trade-offs, ranked → one recommendation → the explicit question. Never a bare question, never an unranked menu. A default makes consent one word.
+**Question shape.** Every question arrives as plain conversation text, not an interactive question UI:
 
-**Batch first, one tension per round after.** The draft's open questions are answered in one batch. Follow-up rounds carry exactly one tension each — often two forces fighting. Hunt those tensions: surface them, do not solve them silently. Every round is self-contained: context, options, recommendation, question. Never lean on "as I wrote in §3".
+1. Short introduction: what the question is about, why it matters.
+2. A menu of 2-3 options, each with its trade-off, one recommended — where genuine options exist.
+3. The invitation to answer freely: the user may pick, adjust, or bring their own insight.
 
-**Pace yourself.** Structural questions get their own round. Leftover small items get bundled into one round with per-number consent and an "all as proposed" path. Twelve micro-rounds kills the method.
+Stay in the discussion until the question is settled. Talking it through is the mode — not a quick pick.
+
+**Number every question.** The overview, the chat, and the document's open-questions section share one numbering, so "question 3" means the same thing everywhere.
+
+**Recommendation-first.** Never a bare question, never an unranked menu. A default makes consent one word.
+
+**Hunt tensions.** The strongest questions are conflicts between two forces in the idea. Surface them; do not solve them silently. Never lean on "as I wrote in §3" — every question carries its own introduction.
 
 **Fixed answer rhythm.** Verdict first, evidence second, consequences third. Close every round with the delta: what changed, what did not, the next decision.
 
@@ -63,18 +75,29 @@ Before writing, read [`reference/idea-example.md`](reference/idea-example.md). I
 
 **Objections are design constraints, not verdicts.** Find the underlying fear (usually a failure mode the user was burned by), then propose a third option that resolves it. Neither cave nor defend. The escape-hatch pattern dissolves most "A, but edge cases" tension: global default plus per-item toggle.
 
+**Suggest what you know.** You see more solutions, patterns, libraries, and designs than the user. When a better one would serve a goal, say so then and there: in a question, while walking a bullet list, during the review. Offer what could be used instead, or how something could be built differently. The user decides — but do not hold the suggestion back.
+
 **Label your additions.** When you propose something the user never asked for, mark it as your addition and make their veto one word.
 
 **Late input is normal.** "Found more material" mid-process: fold it in, do not restart, do not treat it as an exception. Feature requests mid-interview become new sections, same protocol.
 
 **Rollbacks without drama.** Users reverse decisions ("bad idea, I revert my earlier comment"). Apply the revert, add the new dated row, sweep, move on.
 
+## Agent notes
+
+Keep your own notes so nothing is lost between rounds and sessions:
+
+- Where the environment keeps a memory system, write the notes there.
+- Where it does not, write them to a file next to the idea document, named after the idea file: `2026-12-02-my-idea-v1.md` → `2026-12-02-my-idea-v1_agent_notes.md`.
+- Update after every round: open questions with their status, the question in discussion, the next step, thoughts not yet ready for the document.
+- The notes are process state, not content. Every decision lands in the idea document — never only in the notes.
+
 ## External review
 
 Where the environment provides a review agent with no conversation context (for example the `claude-review` subagent in OpenCode), use it as an honest second reader:
 
-- Trigger: the user seeks reassurance — "did I forget something?", "does everything look fine?", "is this complete?". Do not answer from your own impression alone. Hand the idea document over and ask for missing points, unclear sections, and underdeveloped areas.
-- Treat findings as new input, not verdicts. Verify each against the document, fold the valid ones in as open questions or amendments, and let the user decide what genuinely needs deciding.
+- Trigger: the finalization round has confirmed the idea is ready, or the user seeks reassurance — "did I forget something?", "does everything look fine?", "is this complete?". Do not answer from your own impression alone. Hand the idea document over and ask for missing points, unclear sections, underdeveloped areas, and better solutions — patterns, libraries, or approaches the reviewer knows that would serve a goal better.
+- Treat findings as new input, not verdicts. Verify each against the document, fold the valid ones in as open questions or amendments, and let the user decide what genuinely needs deciding. New open questions re-enter the interview, one at a time.
 - Report what you applied, what you rejected, and why.
 
 ## Idea document anatomy
@@ -216,4 +239,6 @@ Before you report done:
 - [ ] Prose in STE; citations, code, and marked context passages excepted.
 - [ ] Sources table complete; research notes listed when written.
 - [ ] The plan creator needs no conversation: the document is self-contained.
+- [ ] No guessed meanings: every unclear point was clarified with the user, not interpreted.
 - [ ] Memory updated: initiative status, decisions, next action.
+- [ ] Agent notes current: open questions with status, next step.
